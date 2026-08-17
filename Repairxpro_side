@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repairxpro_side</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Segoe UI,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    min-height:100vh;
+    background:#090714;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+button,select{
+    font:inherit;
+}
+
+/* ================= VERIFY ================= */
+
+#verifyScreen{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#090714;
+}
+
+.verify-box{
+    width:100%;
+    max-width:390px;
+    padding:30px 22px;
+    text-align:center;
+    border-radius:25px;
+    background:#120f24;
+    border:1px solid rgba(255,255,255,.07);
+    box-shadow:0 15px 45px rgba(0,0,0,.5);
+}
+
+.verify-logo{
+    width:80px;
+    height:80px;
+    margin:0 auto 20px;
+    border-radius:22px;
+    overflow:hidden;
+    border:2px solid #ff007f;
+}
+
+.verify-logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.verify-title{
+    font-size:24px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.verify-subtitle{
+    color:#77718b;
+    font-size:13px;
+    margin-bottom:30px;
+}
+
+.verify-circle{
+    width:100px;
+    height:100px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:5px solid #241a3d;
+    border-top-color:#ff007f;
+    border-right-color:#a900ff;
+    animation:rotate 1s linear infinite;
+}
+
+.verify-circle span{
+    font-size:30px;
+}
+
+@keyframes rotate{
+    to{transform:rotate(360deg);}
+}
+
+.verify-status{
+    color:#c9c2d7;
+    font-size:14px;
+    font-weight:700;
+}
+
+.verify-progress{
+    width:100%;
+    height:7px;
+    margin-top:20px;
+    border-radius:20px;
+    background:#241b3a;
+    overflow:hidden;
+}
+
+.verify-progress-bar{
+    width:0%;
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#ff007f,#a900ff,#00eaff);
+}
+
+.percent{
+    margin-top:10px;
+    color:#00eaff;
+    font-size:12px;
+    font-weight:800;
+}
+
+.verified-icon{
+    display:none;
+    width:100px;
+    height:100px;
+    margin:0 auto 25px;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:rgba(0,255,150,.12);
+    border:3px solid #00ff96;
+    color:#00ff96;
+    font-size:55px;
+}
+
+.verified-title{
+    display:none;
+    color:#00ff96;
+    font-size:25px;
+    font-weight:900;
+}
+
+.verified-text{
+    display:none;
+    color:#8e879d;
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* ================= APP ================= */
+
+#app{
+    display:none;
+    min-height:100vh;
+}
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    height:72px;
+    padding:10px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(14,11,28,.95);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,0,127,.18);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.app-logo{
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    object-fit:cover;
+}
+
+.app-name{
+    font-size:18px;
+    font-weight:900;
+}
+
+.app-name span{
+    color:#00eaff;
+}
+
+.status{
+    padding:8px 11px;
+    border-radius:12px;
+    color:#00ff96;
+    background:rgba(0,255,150,.08);
+    border:1px solid rgba(0,255,150,.2);
+    font-size:10px;
+    font-weight:900;
+}
+
+.app-content{
+    max-width:800px;
+    margin:auto;
+    padding:30px 15px 45px;
+}
+
+.welcome{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.welcome h1{
+    font-size:25px;
+    font-weight:900;
+}
+
+.welcome p{
+    color:#77718b;
+    margin-top:8px;
+    font-size:13px;
+}
+
+.products-title{
+    text-align:center;
+    color:#ff007f;
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:1px;
+    margin-bottom:22px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.product{
+    position:relative;
+    padding:18px 13px;
+    text-align:center;
+    border-radius:20px;
+    background:#120f24;
+    border:1px solid rgba(255,255,255,.06);
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+.product-icon{
+    width:70px;
+    height:70px;
+    margin:0 auto 14px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1c1836;
+    border:2px solid #ff007f;
+    font-size:30px;
+}
+
+.product:nth-child(2) .product-icon{border-color:#00eaff}
+.product:nth-child(3) .product-icon{border-color:#a900ff}
+.product:nth-child(4) .product-icon{border-color:#00ff96}
+.product:nth-child(5) .product-icon{border-color:#ffcc00}
+.product:nth-child(6) .product-icon{border-color:#ff5c5c}
+.product:nth-child(7) .product-icon{border-color:#00eaff}
+
+.product h3{
+    font-size:13px;
+    font-weight:800;
+    min-height:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.product-tag{
+    display:inline-block;
+    margin-top:8px;
+    padding:4px 9px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:900;
+    color:#00ff96;
+    background:rgba(0,255,150,.08);
+}
+
+.buy-key{
+    width:100%;
+    margin-top:13px;
+    height:40px;
+    border:0;
+    border-radius:10px;
+    color:#fff;
+    background:linear-gradient(135deg,#ff007f,#a900ff);
+    font-size:12px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+/* ================= MODAL ================= */
+
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    background:rgba(5,2,14,.75);
+    backdrop-filter:blur(9px);
+    align-items:flex-end;
+    justify-content:center;
+}
+
+.modal-box{
+    width:100%;
+    max-width:700px;
+    max-height:94vh;
+    overflow-y:auto;
+    background:#160b29;
+    border:1px solid rgba(255,0,190,.28);
+    border-radius:28px 28px 0 0;
+    padding:28px 32px 38px;
+    box-shadow:0 -15px 50px rgba(0,0,0,.5);
+    animation:slideUp .25s ease;
+}
+
+@keyframes slideUp{
+    from{transform:translateY(100%);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.modal-product-name{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:24px;
+    font-weight:900;
+}
+
+.close-btn{
+    width:60px;
+    height:60px;
+    border-radius:17px;
+    border:1px solid rgba(255,0,190,.3);
+    background:#241033;
+    color:#fff;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.steps{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.step{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#1c1033;
+    border:2px solid #2b1b49;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:900;
+    color:#77708d;
+}
+
+.step.active{
+    color:#fff;
+    background:linear-gradient(135deg,#ff007f,#a900ff);
+    border-color:#ff00a8;
+}
+
+.step-line{
+    width:70px;
+    height:4px;
+    background:#2c1b49;
+}
+
+.field-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#d4cce2;
+    font-size:20px;
+    font-weight:800;
+    margin:18px 0 13px;
+}
+
+.country-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.option,
+.type-option{
+    border-radius:17px;
+    background:#1c1034;
+    border:2px solid #291943;
+    color:#c9c1d7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.option{
+    min-height:68px;
+    font-size:18px;
+}
+
+.option.active{
+    border-color:#ff00a8;
+    color:#fff;
+    background:#291034;
+}
+
+.type-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.type-option{
+    height:68px;
+    font-size:17px;
+}
+
+.type-option.active{
+    border-color:#00e0ae;
+    color:#fff;
+    background:#172e39;
+}
+
+.variant-select{
+    width:100%;
+    height:74px;
+    padding:0 20px;
+    border-radius:17px;
+    border:1px solid #302046;
+    outline:none;
+    background:#1b1030;
+    color:#fff;
+    font-size:17px;
+}
+
+.variant-select option{
+    background:#1b1030;
+    color:#fff;
+}
+
+.quantity-box{
+    height:82px;
+    border-radius:17px;
+    background:#1b1030;
+    border:1px solid #302046;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.quantity-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:#81768f;
+    font-size:18px;
+}
+
+.quantity-controls{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.qty-btn{
+    width:54px;
+    height:54px;
+    border:0;
+    border-radius:15px;
+    background:linear-gradient(135deg,#ff009f,#a800ff);
+    color:#fff;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.qty-number{
+    min-width:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:900;
+}
+
+.continue-btn{
+    width:100%;
+    height:78px;
+    margin-top:24px;
+    border:0;
+    border-radius:18px;
+    background:linear-gradient(135deg,#00d9a0,#00c995);
+    color:#fff;
+    font-size:23px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+/* ================= PAYMENT ================= */
+
+.payment-box{
+    padding-top:20px;
+}
+
+.payment-method{
+    padding:18px;
+    border-radius:18px;
+    background:#1b1030;
+    border:1px solid #332049;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.payment-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.upi-icon{
+    width:62px;
+    height:62px;
+    border-radius:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ff00a8,#a900ff);
+    font-size:15px;
+    font-weight:900;
+}
+
+.upi-title{
+    font-size:18px;
+    font-weight:900;
+}
+
+.upi-sub{
+    color:#847b94;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.amount-area{
+    text-align:right;
+}
+
+.amount{
+    color:#00ffb0;
+    font-size:28px;
+    font-weight:900;
+}
+
+.currency{
+    color:#8c8498;
+    font-size:11px;
+}
+
+.timer{
+    display:inline-block;
+    margin-top:5px;
+    padding:8px 12px;
+    border-radius:12px;
+    color:#ffd21a;
+    background:rgba(255,190,0,.1);
+    border:1px solid rgba(255,190,0,.25);
+    font-size:13px;
+    font-weight:900;
+}
+
+.warning{
+    margin-top:18px;
+    padding:18px;
+    border-radius:18px;
+    color:#d2c7da;
+    background:rgba(255,145,0,.08);
+    border:1px solid rgba(255,180,0,.35);
+    line-height:1.6;
+}
+
+.warning b{
+    color:#ffbd18;
+}
+
+.payment-card{
+    margin-top:18px;
+    padding:20px;
+    border-radius:18px;
+    background:#1b1030;
+    border:1px solid #302046;
+}
+
+.card-title{
+    color:#d7cde1;
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:16px;
+}
+
+.payment-id{
+    font-size:18px;
+    color:#fff;
+    word-break:break-all;
+    font-family:monospace;
+    margin-bottom:14px;
+}
+
+.copy-btn{
+    width:100%;
+    height:52px;
+    border:0;
+    border-radius:13px;
+    background:#29154b;
+    color:#c968ff;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.qr-wrap{
+    text-align:center;
+}
+
+.qr-wrap img{
+    width:min(100%,360px);
+    aspect-ratio:1/1;
+    object-fit:contain;
+    background:#fff;
+    padding:12px;
+    border-radius:18px;
+}
+
+.order-details{
+    margin-top:18px;
+    padding:20px;
+    border-radius:18px;
+    background:#1b1030;
+    border:1px solid #302046;
+}
+
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:12px 0;
+    border-bottom:1px dashed #302046;
+}
+
+.detail-row:last-child{
+    border-bottom:0;
+}
+
+.detail-label{
+    color:#847b94;
+}
+
+.detail-value{
+    text-align:right;
+    font-weight:800;
+}
+
+.whatsapp-btn{
+    width:100%;
+    min-height:64px;
+    margin-top:18px;
+    border:0;
+    border-radius:16px;
+    background:#00c968;
+    color:#fff;
+    font-size:17px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.back-btn{
+    width:100%;
+    height:58px;
+    margin-top:12px;
+    border:1px solid #6d244d;
+    border-radius:15px;
+    background:#32122b;
+    color:#ff668e;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.secured{
+    text-align:center;
+    margin-top:18px;
+    color:#00dca0;
+    font-size:13px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:500px){
+
+    .modal-box{
+        padding:25px 33px 35px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product{
+        padding:15px 10px;
+    }
+
+    .type-option{
+        font-size:15px;
+    }
+
+    .step-line{
+        width:50px;
+    }
+}
+
+@media(max-width:380px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .modal-box{
+        padding-left:20px;
+        padding-right:20px;
+    }
+
+    .country-grid{
+        gap:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= VERIFY ================= -->
+
+<section id="verifyScreen">
+
+<div class="verify-box">
+
+    <div class="verify-logo">
+        <img src="https://i.supaimg.com/540f9396-f914-422d-bb9e-56a1400ec2b0/1e2e0e0e-95df-4a6b-8e38-3147b09cc7b7.png">
+    </div>
+
+    <div class="verify-title">Repairxpro_side</div>
+
+    <div class="verify-subtitle">
+        Automatic security verification
+    </div>
+
+    <div id="loadingCircle" class="verify-circle">
+        <span>🔐</span>
+    </div>
+
+    <div id="verifiedIcon" class="verified-icon">✓</div>
+
+    <div id="verifyStatus" class="verify-status">
+        Verifying...
+    </div>
+
+    <div id="verifiedTitle" class="verified-title">
+        Verification Successful
+    </div>
+
+    <div id="verifiedText" class="verified-text">
+        ✓ Verified successfully
+    </div>
+
+    <div id="progressBox">
+
+        <div class="verify-progress">
+            <div id="progressBar" class="verify-progress-bar"></div>
+        </div>
+
+        <div id="percent" class="percent">0%</div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= APP ================= -->
+
+<div id="app">
+
+<header class="header">
+
+<div class="brand">
+
+<img class="app-logo"
+src="https://i.supaimg.com/540f9396-f914-422d-bb9e-56a1400ec2b0/1e2e0e0e-95df-4a6b-8e38-3147b09cc7b7.png">
+
+<div class="app-name">
+Repairxpro_side <span>✔</span>
+</div>
+
+</div>
+
+<div class="status">
+● VERIFIED
+</div>
+
+</header>
+
+
+<main class="app-content">
+
+<div class="welcome">
+<h1>Welcome 👋</h1>
+<p>Verification complete. Select your product.</p>
+</div>
+
+<div class="products-title">
+Premium Products
+</div>
+
+<div class="products">
+
+<script>
+const products = [
+    ["🛠️","REPAIR X PRO"],
+    ["⚡","BR MODE"],
+    ["🔥","PRIME HOOK"],
+    ["💎","HEXXCKER"],
+    ["👑","PATO TEAM"],
+    ["🎯","HG CHEATS"],
+    ["💠","DRIP CLIENT"]
+];
+
+document.write(products.map(p => `
+<div class="product">
+    <div class="product-icon">${p[0]}</div>
+    <h3>${p[1]}</h3>
+    <span class="product-tag">PREMIUM</span>
+    <button class="buy-key" onclick="openBuy('${p[1]}')">
+        💳 BUY KEY
+    </button>
+</div>
+`).join(""));
+</script>
+
+</div>
+</main>
+</div>
+
+
+<!-- ================= BUY MODAL ================= -->
+
+<div id="buyModal" class="overlay">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<div class="modal-product-name">
+🛍 <span id="selectedProduct">DRIP CLIENT</span>
+</div>
+
+<button class="close-btn" onclick="closeBuy()">×</button>
+
+</div>
+
+<div class="steps">
+<div class="step active">1</div>
+<div class="step-line"></div>
+<div class="step">2</div>
+<div class="step-line"></div>
+<div class="step">3</div>
+</div>
+
+
+<div class="field-title">
+🌐 <span>Your Country</span>
+</div>
+
+<div class="country-grid">
+
+<div class="option active" onclick="selectCountry(this)">
+🇮🇳 India
+</div>
+
+<div class="option" onclick="selectCountry(this)">
+🇵🇰 Pakistan
+</div>
+
+<div class="option" onclick="selectCountry(this)">
+🇧🇩 Bangladesh
+</div>
+
+<div class="option" onclick="selectCountry(this)">
+🌐 Global · Binance
+</div>
+
+</div>
+
+
+<div class="field-title">
+⚙️ <span>Select Type</span>
+</div>
+
+<div class="type-grid">
+
+<div class="type-option active" onclick="selectType(this)">
+Non Root
+</div>
+
+<div class="type-option" onclick="selectType(this)">
+Root
+</div>
+
+<div class="type-option" onclick="selectType(this)">
+PC
+</div>
+
+</div>
+
+
+<div class="field-title">
+🔒 <span>Select Variant</span>
+</div>
+
+<select id="variant" class="variant-select">
+
+<option value="">-- Choose Variant --</option>
+
+<option value="99" data-usd="1.16">
+1 Day — ₹99 / $1.16
+</option>
+
+<option value="245" data-usd="2.87">
+7 Days — ₹245 / $2.87
+</option>
+
+<option value="320" data-usd="3.74">
+15 Days — ₹320 / $3.74
+</option>
+
+<option value="460" data-usd="5.37">
+30 Days — ₹460 / $5.37
+</option>
+
+</select>
+
+
+<div class="field-title">
+🛒 <span>Quantity</span>
+</div>
+
+<div class="quantity-box">
+
+<div class="quantity-left">
+<span>🛒</span>
+<span>How many?</span>
+</div>
+
+<div class="quantity-controls">
+
+<button class="qty-btn" onclick="changeQty(-1)">−</button>
+
+<span id="quantity" class="qty-number">1</span>
+
+<button class="qty-btn" onclick="changeQty(1)">+</button>
+
+</div>
+
+</div>
+
+
+<button class="continue-btn" onclick="continueStep()">
+→ &nbsp; Continue
+</button>
+
+</div>
+</div>
+
+
+<!-- ================= PAYMENT MODAL ================= -->
+
+<div id="paymentModal" class="overlay">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<div class="modal-product-name">
+💳 <span>Payment</span>
+</div>
+
+<button class="close-btn" onclick="closePayment()">×</button>
+
+</div>
+
+
+<div class="steps">
+
+<div class="step">1</div>
+<div class="step-line"></div>
+<div class="step active">2</div>
+<div class="step-line"></div>
+<div class="step">3</div>
+
+</div>
+
+
+<div class="payment-box">
+
+<div class="payment-method">
+
+<div class="payment-left">
+
+<div class="upi-icon">UPI</div>
+
+<div>
+<div class="upi-title">UPI / All India</div>
+<div class="upi-sub">Scan QR with any UPI app</div>
+</div>
+
+</div>
+
+<div class="amount-area">
+
+<div id="paymentAmount" class="amount">
+₹0
+</div>
+
+<div class="currency">INR</div>
+
+<div id="timer" class="timer">
+⏱ 05:00
+</div>
+
+</div>
+
+</div>
+
+
+<div class="warning">
+⚠️ Please send the <b>EXACT amount</b> shown above.
+Underpayment or overpayment may delay your order.
+</div>
+
+
+<div class="payment-card">
+
+<div class="card-title">
+💳 PAYMENT NUMBER / ID
+</div>
+
+<div id="paymentId" class="payment-id">
+YOUR-UPI-ID@upi
+</div>
+
+<button class="copy-btn" onclick="copyPaymentId()">
+📋 Copy Number
+</button>
+
+</div>
+
+
+<div class="payment-card qr-wrap">
+
+<div class="card-title">
+▦ Scan QR Code / Payment Details
+</div>
+
+<img id="qrImage"
+src="https://via.placeholder.com/500x500.png?text=YOUR+QR+CODE"
+alt="Payment QR">
+
+</div>
+
+
+<div class="order-details">
+
+<div class="card-title">
+📋 Order Details
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Product</span>
+<span id="detailProduct" class="detail-value">-</span>
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Variant</span>
+<span id="detailVariant" class="detail-value">-</span>
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Quantity</span>
+<span id="detailQty" class="detail-value">1</span>
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Total</span>
+<span id="detailTotal" class="detail-value">₹0</span>
+</div>
+
+</div>
+
+
+<button class="whatsapp-btn" onclick="sendWhatsApp()">
+💬 I Have Paid · Send Screenshot on WhatsApp
+</button>
+
+<button class="back-btn" onclick="backToBuy()">
+← Back to Order
+</button>
+
+<div class="secured">
+🛡 Secured · Send exact amount
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+/* =====================================================
+   PAYMENT SETTINGS
+   ===================================================== */
+
+const PAYMENT_CONFIG = {
+
+    /* APNA UPI ID YAHAN LIKHO */
+    UPI_ID: "YOUR-UPI-ID@upi",
+
+    /*
+       APNA QR IMAGE KA DIRECT URL YAHAN PASTE KARO.
+       Example:
+       https://example.com/myqr.png
+    */
+    QR_IMAGE_URL: "https://via.placeholder.com/500x500.png?text=YOUR+QR+CODE",
+
+    /*
+       APNA WHATSAPP NUMBER COUNTRY CODE KE SAATH.
+       Example India:
+       919876543210
+    */
+    WHATSAPP_NUMBER: "919876543210"
+
+};
+
+
+/* =====================================================
+   AUTO VERIFY
+   ===================================================== */
+
+let progres
